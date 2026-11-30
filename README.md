@@ -16,9 +16,11 @@ The hourly rain and snow map is not here: it is published at data.nearestsky.com
 
 ## Keep the privacy policy true
 
-The privacy policy describes the release configuration: affiliate travel links through
-Travelpayouts, Open-Meteo only when the air-quality filter is offered, no usage sharing. Update it
-(and its date) before shipping a build that changes any of these, for example one that sets
+The privacy policy describes the release configuration. Version 1.0 has plain travel links with
+no affiliate ids. Open-Meteo is used only when the air-quality filter is offered, and usage
+sharing is off. The affiliate version of the policy (Travelpayouts, "Ad" labels) is in commit
+617e18c, ready for the update that adds partner ids. Update the policy (and its date) before
+shipping a build that changes any of these, for example one that sets
 `USAGE_STATS_URL`.
 
 ## The search settings (remote levers)
@@ -37,6 +39,10 @@ workflow refuses a file that is not valid JSON.
 | Stop using the rain and snow map | `"overrides": { "usesWeatherHints": false }` |
 | Turn the affiliate links into plain links (no partner ids, no "Ad" label) | `"affiliateLinks": false` |
 | Leave one travel partner out | `"disabledPartners": ["kiwi"]` (ids: `aviasales`, `kiwi`, `tripcom`, `omio`, `skyscanner`, `appleMaps`, `rome2rio`) |
+
+Set since 2026-11-30: `"disabledPartners": ["tripcom", "omio"]`. Without partner ids their links
+cannot prefill the search: Trip.com needs its own numeric city id, and Omio needs a `/links/<id>`
+from an Omio affiliate account. Rome2Rio still offers trains and buses.
 
 Undo a lever by putting the original value back (the file as first published is
 `{"active": "standard", "overrides": {}, "paused": false, "pauseMessage": null, "affiliateLinks": true, "disabledPartners": []}`).

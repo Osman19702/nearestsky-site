@@ -4,5 +4,5 @@
   "paused": false,
   "pauseMessage": null,
   "affiliateLinks": true,
-  "disabledPartners": []
+  "disabledPartners": ["tripcom", "omio"]
 }
