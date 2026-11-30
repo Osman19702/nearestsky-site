@@ -1,0 +1,39 @@
+# Publishes the website (nearestsky.com) with GitHub Pages on every push to main.
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the search policy
+        # A file the app cannot read is ignored by it; refuse to publish one.
+        run: python3 -I -c 'import json; d = json.load(open("config/search-policy.json")); assert isinstance(d, dict), "not an object"'
+      - name: Assemble the site
+        run: |
+          mkdir _site
+          cp -R index.html CNAME privacy support config _site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
