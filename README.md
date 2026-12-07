@@ -9,7 +9,12 @@ index.html                  https://nearestsky.com/
 privacy/index.html          https://nearestsky.com/privacy/   (the app's privacy policy link)
 support/index.html          https://nearestsky.com/support/   (App Store support URL)
 config/search-policy.json   https://nearestsky.com/config/search-policy.json   (SEARCH_POLICY_URL)
+assets/                     icon sizes, Apple's official App Store badge (unmodified), three
+                            store screenshots, share.jpg (the link preview image, og:image)
 ```
+
+The workflow publishes only the files and folders listed above: a new top-level folder must be
+added to its "Assemble the site" step.
 
 The hourly rain and snow map is not here: it is published at data.nearestsky.com by the
 `nearest-sky-hints` repository.
