@@ -38,6 +38,7 @@ workflow refuses a file that is not valid JSON.
 | Lower the calls one device may make per day | `"overrides": { "dailyDeviceCap": 150 }` |
 | Stop using the rain and snow map | `"overrides": { "usesWeatherHints": false }` |
 | Turn the affiliate links into plain links (no partner ids, no "Ad" label) | `"affiliateLinks": false` |
+| Stop the app asking for App Store ratings (the "Rate Nearest Sky" link in Settings stays; app 1.1 and later) | `"reviewPrompt": false` |
 | Leave one travel partner out | `"disabledPartners": ["kiwi"]` (ids: `aviasales`, `kiwi`, `tripcom`, `omio`, `skyscanner`, `appleMaps`, `rome2rio`) |
 
 Set since 2026-11-30: `"disabledPartners": ["tripcom", "omio"]`. Without partner ids their links
