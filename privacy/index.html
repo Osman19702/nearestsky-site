@@ -24,7 +24,7 @@
 <body>
   <main>
     <h1>Privacy Policy</h1>
-    <p class="updated">Nearest Sky · Last updated November 30, 2026</p>
+    <p class="updated">Nearest Sky · Last updated December 9, 2026</p>
 
     <p>Nearest Sky helps you search for nearby weather. This policy explains what the app stores
     on your device and what information is sent to the services needed to provide its features.</p>
@@ -42,6 +42,19 @@
     already held by iOS, or the location from your last search, on your device to determine local
     day and night.</p>
 
+    <h2>Alerts</h2>
+    <p>From version 1.2 you can leave a search as an alert ("Alert me when it's within 100 km").
+    The app then keeps that search and its starting point, rounded to about 1 km, on your iPhone
+    until the alert ends: after its one notification, when you remove it, or after seven days.
+    The starting point is kept in a file that is left out of device backups, and it is never sent
+    to a Nearest Sky server.</p>
+    <p>While an alert is set, the app looks from time to time, in the background and when you open
+    it. It does not ask for your location again: it downloads the public weather-model maps
+    described below and asks Apple Weather about a few places around the alert's starting point,
+    as a search does. The notification is created on your iPhone; no push service is involved,
+    and the app keeps its text to show it in Settings. iOS asks for permission to send
+    notifications when you set your first alert, and you can withdraw it in iOS Settings.</p>
+
     <h2>Files the app downloads</h2>
     <p>The app downloads public files that are the same for everyone: hourly weather-model maps
     from data.nearestsky.com and, at most a few times a day, its search settings from
@@ -57,7 +70,8 @@
     queried, including the starting point; cached snapshots are kept for at most 30 minutes and
     never past Apple's expiration time. The app also keeps daily feature-use counts on your device
     for up to 30 days to show in Diagnostics. In this release, usage sharing is not enabled, so
-    those counts are not sent off your device.</p>
+    those counts are not sent off your device. If you set an alert, it is stored as described
+    under Alerts.</p>
 
     <h2>Travel links</h2>
     <p>For a place that is far away, the app can offer travel options, such as flights on
@@ -77,8 +91,9 @@
 
     <h2>Your choices</h2>
     <p>You can deny or revoke location permission in iOS Settings and pick a starting place
-    instead. You do not have to follow any travel link. You can clear the app's local data by
-    deleting the app. Apple Weather, Apple Maps, Open-Meteo, GitHub Pages and the travel companies
+    instead. You do not have to follow any travel link. You can remove an alert in the app's
+    Settings and turn notifications off for Nearest Sky in iOS Settings. You can clear the app's
+    local data by deleting the app. Apple Weather, Apple Maps, Open-Meteo, GitHub Pages and the travel companies
     have their own practices for information they receive; consult their privacy policies for
     requests concerning that information.</p>
 
